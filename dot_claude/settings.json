@@ -1,4 +1,18 @@
 {
+  "env": {
+    "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
+    "CLAUDE_CODE_ENHANCED_TELEMETRY_BETA": "1",
+    "OTEL_EXPORTER_OTLP_LOGS_ENDPOINT": "http://localhost:19222/v1/logs",
+    "OTEL_EXPORTER_OTLP_LOGS_PROTOCOL": "http/protobuf",
+    "OTEL_EXPORTER_OTLP_METRICS_ENDPOINT": "http://localhost:19222/v1/metrics",
+    "OTEL_EXPORTER_OTLP_METRICS_PROTOCOL": "http/protobuf",
+    "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT": "http://localhost:19222/v1/traces",
+    "OTEL_EXPORTER_OTLP_TRACES_PROTOCOL": "http/protobuf",
+    "OTEL_LOG_TOOL_DETAILS": "1",
+    "OTEL_LOGS_EXPORTER": "otlp",
+    "OTEL_METRICS_EXPORTER": "otlp",
+    "OTEL_TRACES_EXPORTER": "otlp"
+  },
   "permissions": {
     "allow": [
       "Bash(bzl test:*)",
@@ -45,53 +59,63 @@
       "Bash(~/dd/experimental/users/chris.linstid/ddtool-auth-proxy/go/start-server.sh:*)",
       "Bash(make build:*)",
       "Bash(make clean:*)",
-      "mcp__atlassian__getAccessibleAtlassianResources"
+      "mcp__plugin_atlassian_atlassian__getAccessibleAtlassianResources"
     ],
     "deny": [],
     "ask": [],
     "defaultMode": "auto"
   },
-  "model": "sonnet[1m]",
-  "hooks": {
-    "Notification": [
-      {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "jq -r '.message' | xargs -I {} terminal-notifier -message \"{}\" -title \"Claude Code Alert\" -group \"$(pwd):notification\""
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "terminal-notifier -message \"Claude has completed its task in $(basename $(pwd))\" -title \"Claude Code Finished\" -group \"$(pwd):completion\""
-          }
-        ]
-      }
-    ]
-  },
+  "model": "sonnet",
   "statusLine": {
     "type": "command",
-    "command": "input=$(cat); echo \"$(echo \"$input\" | jq -r '.model.display_name')\""
+    "command": "/Users/chris.linstid/.local/share/aigw-openweights/app/.venv/bin/aigw-openweights-statusline --delegate 'input=$(cat); echo \"$(echo \"$input\" | jq -r '\"'\"'.model.display_name'\"'\"')\"'"
   },
   "enabledPlugins": {
     "dd@datadog-claude-plugins": true,
-    "marketplace-auto-update@datadog-claude-plugins": true,
-    "skills@datadog-claude-plugins": true,
-    "gopls-lsp@claude-plugins-official": true,
     "feature@datadog-claude-plugins": true,
+    "gopls-lsp@claude-plugins-official": true,
+    "incident-follow-up@datadog-claude-plugins": true,
+    "marketplace-auto-update@datadog-claude-plugins": true,
     "mermaid@datadog-claude-plugins": true,
-    "slack@claude-plugins-official": true
+    "skills@datadog-claude-plugins": true,
+    "slack@claude-plugins-official": true,
+    "trajectory-security@trajectory": true,
+    "trajectory@trajectory": true,
+    "rapid@datadog-claude-plugins": true
   },
-  "effortLevel": "medium",
+  "extraKnownMarketplaces": {
+    "trajectory": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/chris.linstid/.trajectory/claude-marketplace"
+      }
+    },
+    "datadog-claude-plugins": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/ddoghq/claude-marketplace.git"
+      }
+    }
+  },
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    }
+  },
+  "autoUpdatesChannel": "latest",
+  "tui": "fullscreen",
+  "skipWorkflowUsageWarning": true,
   "theme": "auto",
   "editorMode": "vim",
   "verbose": true,
+  "preferredNotifChannel": "auto",
+  "autoScrollEnabled": true,
   "skipAutoPermissionPrompt": true
 }

@@ -1,0 +1,30 @@
+# Memory Index
+
+- [Confluence ADF required for tables](feedback_confluence_adf_tables.md) — Always use ADF or html format when updating Confluence pages with tables; markdown silently breaks them
+- [Confluence ADF: inlineCard for cross-page links](feedback_confluence_adf_links.md) — Use inlineCard (ADF) or data-card-appearance="inline" (html) for same-instance Confluence page links; plain link marks get silently stripped
+- [Confluence html-format diagram/edit mechanics](feedback_confluence_html_diagram_updates.md) — Reuse attachment filenames to preserve diagram media-id; drop data-local-id on heavily-rewritten nodes, keep it on stable ones
+- [No horizontal rules in notes](feedback_no_horizontal_rules.md) — Do not use --- as section separators; headings handle visual separation on their own
+- [ddbuild prod hostname](reference_ddbuild_prod_hostname.md) — us1.ddbuild.io IS the ddbuild prod DC; "ddbuild prod" is informal shorthand, the gloss is correct
+- [ddstaging org](reference_ddstaging_hostname.md) — production org in us1.prod.dog (ddstaging.datadoghq.com) receiving staging telemetry; not hosted by staging
+- [Google Docs: Paste from Markdown](feedback_gdocs_paste_from_markdown.md) — move note content into Docs via markdown paste, not copied Confluence HTML; verify with gdoc-tab-diff.py
+- [Claims scoped to data](feedback_claims_scoped_to_data.md) — only state what the data supports; scope numbers to the measured population (e.g. Rapid-only isolatability), no extrapolation
+- [No attribution in landscape posts](feedback_no_attribution_in_landscape_posts.md) — survey-style posts show what exists; label links by content, don't credit individuals
+- [Rapid Testing & CD Guide](project_testing_cd_guide.md) — local note is source; sync to Confluence Notes then Google Doc tab t.q826z7e0nyl0; IDs, comment state, owners
+- [Rapid TD Infra Evolution: structure + Confluence sync state](project_rapid_td_infra_evolution.md) — 5 projects, per-DC architecture, ap2.prod.dog as first prod DC, all Confluence page IDs, Jira ticket map, sync methodology (as of 2026-07-29)
+- [Target Overrides: no TD knowledge in shared lib](feedback_targetoverrides_no_td_knowledge.md) — keep rapid-td-* / TD ownership checks out of libs/go/targetoverrides; generic same-namespace check is the preferred control
+- [Design doc readability style](feedback_design_doc_readability_style.md): Title Case headings, prose intros + H3 subsections, descriptive "Requirements Covered" bullets instead of req-number lists
+- [Target Overrides proposal: Google Doc is source](project_target_overrides_proposal.md) — doc 1A3CiUw7…qobA is the working copy; Docs API via gcloud (reauth: gcloud auth login --enable-gdrive-access); intentional doc-vs-note differences
+- [Proposal for Improving Service Validation (formerly Rapid Service Validation): Google Doc is source](project_rapid_service_validation_design.md): Design tab t.9g0qhqgg0z80 of doc 1281Fnek…kcbQ is the working copy; Docs API via gcloud; doc-vs-note differences
+- [Team structure](user_team_structure.md) — Chris is Staff Eng on App Foundations (Rapid + Atlas + Task Platform); Rapid Developer Interfaces is gone, its work is now Application Dev Loops
+- [Staging deletion scope](project_staging_deletion_scope.md) — remove the shared staging product copy; Devkubes need a home anywhere and can't rely on shared infra; brainstorm built one gap at a time
+- [Helper scripts live in ~/tmp](feedback_helper_scripts_location.md) — keep scripts and working files in ~/tmp, not /tmp (it gets cleaned up)
+- [PDS open questions tracker + FAQ skill](project_pds_open_questions_tracker.md) — pds-track-question skill; edit access since 2026-11-17; rows through PDS-39
+- [No bare angle-bracket placeholders](feedback_no_bare_angle_placeholders.md) — bare <word> outside code spans breaks Obsidian rendering; use backticks or plain words
+- [Tense for unshipped capabilities](feedback_tense_for_unshipped_capabilities.md) — guidance must not use present tense for paths that do not work yet (Rapid services in DevKubes not easy yet)
+- [Target Overrides ownership](project_target_overrides_ownership.md) — community-supported project, not Rapid-owned; never route TO questions to #rapid on that basis
+- [Notes repo is private](feedback_notes_repo_private.md) — no need to warn about sensitive notes syncing to notes-sync on GitHub
+- [Excalidraw over Mermaid](feedback_excalidraw_diagrams.md) — use Excalidraw for diagrams in notes; Mermaid only for sequence diagrams
+- [Coding agent user journey doc](project_coding_agent_user_journey.md) — local note is source; early-draft Google Doc 1tb3fYqz… (2026-11-20); published sources only; rebuild via ~/tmp/user_journey/build_doc.py
+- [TD identity model](project_td_identity_model.md) — TDs share namespace + ServiceAccount with the primary (same access); fine for staging, must change for broad prod TDs; GN problem statement Google Doc 12nPoFBJ… is source
+- [Devkubes spelling](feedback_devkubes_spelling.md) — write "Devkubes", never "DevCubes"; transcripts get it wrong
+- [Google Docs: pageless + wide tables](feedback_gdocs_pageless_wide_tables.md) — every doc I create or rebuild: set pageless and widen tables (set_pageless.py, set_table_widths.py in ~/tmp/user_journey)

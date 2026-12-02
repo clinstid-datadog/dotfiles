@@ -28,21 +28,10 @@ function gpush() {
 }
 
 function find_master_branch {
-    branch=main
-
-    if [ $(git rev-parse --verify --quiet prod) ]; then
-        branch=prod
-    fi
-
-    if [ $(git rev-parse --verify --quiet master) ]; then
-        branch=master
-    fi
-
-    if [ $(git rev-parse --verify --quiet preprod) ]; then
-        branch=preprod
-    fi
-
-    echo ${branch}
+    for b in prod master live preprod; do
+        git rev-parse --verify --quiet "$b" >/dev/null && { echo "$b"; return; }
+    done
+    echo main
 }
 
 if alias gsw >/dev/null 2>&1; then
@@ -57,9 +46,7 @@ function btm() {
 
     echo "Switching back to ${branch}..."
 
-    git switch $branch && \
-        git fetch origin $branch && \
-        git merge origin $branch
+    git switch $branch && git pull
 }
 
 function git-clean-branches {
@@ -190,3 +177,17 @@ function rapid-bin {
     RAPID2_BZL=True $DATADOG_ROOT/dd-source/bazel-bin/domains/api_platform/rapid/apps/rapid/rapid_/rapid $@
 }
 
+
+function cdexp {
+    exp_dir="$HOME/dd/experimental"
+    my_exp_dir="$exp_dir/users/chris.linstid"
+
+    if [ ! -d "$exp_dir" ]; then
+        ls -l $exp_dir
+        cd ~/dd && git clone git@github.com:DataDog/experimental.git
+    fi
+    cd "$my_exp_dir"
+}
+
+alias update-pi="pi update && pi update --extensions"
+alias reauth-gcloud="gcloud auth login --enable-gdrive-access"

@@ -20,6 +20,10 @@ require("lazy").setup({
     "tpope/vim-fugitive",
     "tpope/vim-rhubarb",
     "tpope/vim-abolish",
+    {
+        "esmuellert/codediff.nvim",
+        cmd = "CodeDiff",
+    },
 
     -- automatically create directory when editing a file
     "pbrisbin/vim-mkdir",
@@ -71,7 +75,7 @@ require("lazy").setup({
 		---@type render.md.UserConfig
 		opts = {
 		    enabled = true,
-		    render_modes = {'n', 'c', 't'},
+            render_modes = {'n', 'c', 't', 'i'},
 		    heading = {
 		        enabled = true,
 		        position = "inline",
@@ -350,6 +354,7 @@ vim.opt.title = true
 vim.opt.errorbells = false
 vim.opt.mouse = 'a'
 vim.opt.number = true
+vim.opt.signcolumn = 'yes'
 vim.opt.encoding = 'utf-8'
 vim.opt.autochdir = true
 vim.opt.scrolloff = 5
@@ -369,7 +374,7 @@ vim.opt.regexpengine = 0
 vim.opt.synmaxcol = 300
 vim.opt.termguicolors = true
 vim.opt.fillchars = 'vert:│'
-vim.opt.guifont = 'Hack Nerd Font:h13'
+vim.opt.guifont = 'Hack Nerd Font:h12'
 
 -- File handling
 vim.opt.wildmenu = true

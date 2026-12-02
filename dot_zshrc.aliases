@@ -7,7 +7,7 @@ fi
 
 # alias less="bat -p"
 
-alias update="brew update -v && brew upgrade -y -v -g; brew cleanup"
+alias update="echo 'Updating homebrew...'; brew update;brew upgrade -y -g; brew cleanup; echo 'Updating dogbrew...'; dogbrew update-all"
 alias ncdu="ncdu --color dark"
 alias tree="tree -C"
 alias uuidgen='uuidgen | tr "[:upper:]" "[:lower:]"'

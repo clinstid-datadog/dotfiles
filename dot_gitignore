@@ -13,3 +13,6 @@ pyrightconfig.json
 __pycache__
 bazel-*
 bazel.bep*
+.pi-subagents
+
+**/.claude/settings.local.json

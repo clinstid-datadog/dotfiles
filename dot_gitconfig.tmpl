@@ -21,12 +21,14 @@
     cmd = "nvim -d \"$LOCAL\" \"$REMOTE\""
 
 [merge]
-    tool = vimdiff
+	tool = codediff
 	autoStash = true
 
 [mergetool]
     prompt = false
 
+[mergetool "codediff"]
+	cmd = nvim \"$MERGED\" -c \"CodeDiff --exit-on-close merge \\\"$MERGED\\\"\"
 [mergetool "meld"]
     trustExitCode = true
     cmd = open -W -a Meld --args --auto-merge \"$LOCAL\" \"$BASE\" \"$REMOTE\" --output=\"$MERGED\"
@@ -93,3 +95,13 @@
 	repo = ~/go/src/github.com/DataDog/web-ui
 	repo = ~/go/src/github.com/DataDog/experimental
 	repo = ~/go/src/github.com/DataDog/logs-backend
+{{- if not .is_workspace }}
+	repo = /Users/chris.linstid/go/src/github.com/DataDog/dd-source
+	repo = /Users/chris.linstid/go/src/github.com/DataDog/k8s-resources
+	repo = /Users/chris.linstid/go/src/github.com/DataDog/consul-config
+	repo = /Users/chris.linstid/go/src/github.com/DataDog/dogweb
+[include]
+	path = /Users/chris.linstid/.config/datadog/git/config
+{{- end }}
+[datadog]
+	team = team-rapidplatform

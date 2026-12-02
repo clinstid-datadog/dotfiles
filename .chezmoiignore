@@ -1,5 +1,6 @@
 # Non-dotfile repo files — never managed by chezmoi
 AGENTS.md
+README.md
 scripts/**
 install.sh
 

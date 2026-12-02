@@ -88,29 +88,32 @@ function get-secret {
 # ssh
 # export SSH_ENV="$HOME/.ssh/environment"
 # function start_ssh_agent() {
-#     # echo "Initialising new SSH agent..."
-#     ssh-agent -s | sed 's/^echo/#echo/' > ${SSH_ENV}
-#     # echo succeeded
-#     chmod 600 ${SSH_ENV}
-#     . ${SSH_ENV} > /dev/null
-#     ssh-add -kq
-#     ssh-add -kq ~/.ssh/clinstid-datadog_github_rsa
+    # echo "Initialising new SSH agent..."
+    # ssh-agent -s | sed 's/^echo/#echo/' > ${SSH_ENV}
+    # echo succeeded
+    # chmod 600 ${SSH_ENV}
+    # . ${SSH_ENV} > /dev/null
+    # ssh-add --apple-use-keychain -kq
+    # ssh-add --apple-use-keychain -kq ~/.ssh/clinstid-datadog_github_rsa
+    # ssh-add --apple-use-keychain -kq ~/.ssh/clinstid-datadog-github_id_ed25519
+    # ssh-add --apple-use-keychain -kq ~/.ssh/chris-linstid_ddog_id_ed25519
 # }
 
 # Source SSH settings, if applicable
 # function load_ssh_session() {
-#     if [ -f "${SSH_ENV}" ]; then
-#         . ${SSH_ENV} > /dev/null
-#         #ps ${SSH_AGENT_PID} doesn't work under cywgin
-#         ps aux ${SSH_AGENT_PID} | grep 'ssh-agent -s$' > /dev/null || {
-#             start_ssh_agent;
-#         }
+    # if [ -f "${SSH_ENV}" ]; then
+        # . ${SSH_ENV} > /dev/null
+        # #ps ${SSH_AGENT_PID} doesn't work under cywgin
+        # ps aux ${SSH_AGENT_PID} | grep 'ssh-agent -s$' > /dev/null || {
+            # start_ssh_agent;
+        # }
 # else
-#     start_ssh_agent;
-#     fi
+    # start_ssh_agent;
+    # fi
 # }
 
 # load_ssh_session
+ssh-add --apple-load-keychain &> /dev/null
 
 # Kubernetes
 export HELM_HOME=$HOME/.helm
@@ -139,3 +142,5 @@ compinit
 # colima configuration for docker to enable testcontainers
 export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
 export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock
+
+export SHADOWFAX_NONO_EXTRA_ARGS="--profile my-claude"
