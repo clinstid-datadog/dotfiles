@@ -1,5 +1,5 @@
 # Non-dotfile repo files — never managed by chezmoi
-CLAUDE.md
+AGENTS.md
 scripts/**
 install.sh
 
@@ -7,6 +7,7 @@ install.sh
 {{ if .is_workspace }}
 .zshrc.macos
 Library/**
+.config/herdr-app/**
 {{ end }}
 
 # Linux-only files — skip on macOS

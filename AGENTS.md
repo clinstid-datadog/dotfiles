@@ -100,5 +100,6 @@ files. For all other dotfiles, commit manually after running `chezmoi re-add`.
 | `dot_vimrc`                      | `~/.vimrc`                   | No        |
 | `dot_p10k.zsh`                   | `~/.p10k.zsh`                | No        |
 | `dot_config/nvim/`               | `~/.config/nvim/`            | No        |
+| `dot_config/herdr-app/`          | `~/.config/herdr-app/`       | No (macOS only; user-authored files only, not app-shipped mods/state) |
 | `dot_claude/`                    | `~/.claude/`                 | Partial   |
 | `private_dot_ssh/`               | `~/.ssh/`                    | No        |
