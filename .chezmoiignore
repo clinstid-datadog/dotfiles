@@ -15,7 +15,6 @@ Library/**
 {{ if not .is_workspace }}
 .zshrc.linux
 .config/procps
-.config/systemd
 {{ end }}
 
 # Workspace-only files — skip on macOS

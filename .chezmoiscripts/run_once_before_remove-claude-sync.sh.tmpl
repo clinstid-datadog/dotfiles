@@ -1,0 +1,11 @@
+#!/bin/bash
+# One-time cleanup: stop the retired claude-sync daemon before chezmoi
+# deletes its files (see .chezmoiremove). Safe to run where it never existed.
+{{ if .is_workspace -}}
+systemctl --user disable --now claude-sync.service 2>/dev/null || true
+systemctl --user daemon-reload 2>/dev/null || true
+{{- else -}}
+launchctl bootout "gui/$(id -u)/com.chris.claude-sync" 2>/dev/null || true
+{{- end }}
+rm -rf "$HOME/.local/state/claude-sync" /tmp/claude-sync.lock
+exit 0

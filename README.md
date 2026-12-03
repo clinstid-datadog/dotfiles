@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/), with automatic live sync of Claude Code configuration across machines via a background daemon.
+Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/).
 
 ## What's managed
 
@@ -16,10 +16,8 @@ Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/), with automati
 | `dot_config/btop/`                                         | `~/.config/btop/`                                              |
 | `dot_vim/ftplugin/`                                        | `~/.vim/ftplugin/`                                             |
 | `dot_claude/`                                              | `~/.claude/` (settings, CLAUDE.md, commands, skills, memory)   |
-| `private_Library/LaunchAgents/com.chris.claude-sync.plist` | `~/Library/LaunchAgents/` (macOS only)                         |
-| `dot_config/systemd/user/claude-sync.service`              | `~/.config/systemd/user/` (Linux only)                         |
 
-Files prefixed `private_` are deployed with mode `0600`. The `private_dot_ssh/` and `private_Library/` directories preserve their `0700` permissions.
+Files prefixed `private_` are deployed with mode `0600`; `private_` directories (e.g. `private_dot_ssh/`) get `0700`.
 
 ## Machine profiles
 
@@ -27,23 +25,16 @@ chezmoi auto-detects the machine type from the OS — no manual configuration ne
 
 | OS    | `is_workspace` | Applied files                          |
 |-------|----------------|----------------------------------------|
-| macOS | `false`        | Common + macOS files + launchd agent   |
-| Linux | `true`         | Common + Linux files + systemd service |
+| macOS | `false`        | Common + macOS files                   |
+| Linux | `true`         | Common + Linux files                   |
 
 > **Note:** The `workspace-` prefix in hostnames like `workspace-chris-linstid-blue` only exists in SSH config. The actual system hostname on a workspace is `chris-linstid-blue`, which is what chezmoi sees.
 
-[##](##) Claude Code sync
+## Claude Code config
 
-A background daemon (`claude-sync`) watches managed `~/.claude/` files and syncs them through this git repo:
+`dot_claude/` manages `settings.json`, `settings.local.json` (templated per machine type), `CLAUDE.md`, `commands/`, `skills/`, `static-app-patterns.md`, and (macOS only, since they encode absolute paths) `~/.claude/projects/*/memory/`. Sync changes like any other dotfile: `chezmoi re-add`, then commit.
 
-- **Outbound**: when any managed file changes, `chezmoi re-add` captures it, then `git commit && git push`
-- **Inbound**: every 60 seconds, `git pull --rebase && chezmoi apply`
-
-Files synced across all machines: `settings.json`, `settings.local.json` (templated per machine type), `CLAUDE.md`, `commands/`, `skills/`, `static-app-patterns.md`.
-
-Project memory directories (macOS only, since they encode absolute paths): `~/.claude/projects/*/memory/`.
-
-Ephemeral Claude Code state (`history.jsonl`, `sessions/`, `plugins/`, `cache/`, etc.) is excluded from sync.
+Ephemeral Claude Code state (`history.jsonl`, `sessions/`, `plugins/`, `cache/`, etc.) is excluded.
 
 ---
 
@@ -52,7 +43,7 @@ Ephemeral Claude Code state (`history.jsonl`, `sessions/`, `plugins/`, `cache/`,
 ### Prerequisites
 
 ```sh
-brew install chezmoi fswatch
+brew install chezmoi
 ```
 
 ### First-time setup
@@ -71,27 +62,6 @@ chezmoi diff
 chezmoi apply
 ```
 
-### Enable the auto-sync daemon
-
-```sh
-mkdir -p ~/.local/state/claude-sync
-
-launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.chris.claude-sync.plist
-```
-
-Verify it's running:
-
-```sh
-launchctl list | grep claude-sync
-tail -f ~/.local/state/claude-sync/err.log
-```
-
-### Stop the daemon
-
-```sh
-launchctl bootout "gui/$(id -u)/com.chris.claude-sync"
-```
-
 ---
 
 ## Setup: workspace (Linux)
@@ -103,14 +73,7 @@ git clone git@github.com:clinstid-datadog/dotfiles.git ~/dotfiles
 bash ~/dotfiles/install.sh
 ```
 
-`install.sh` calls `scripts/setup-workspace.sh` which installs system packages, chezmoi, and applies the dotfiles. The `claude-sync` systemd service is enabled automatically.
-
-Verify the sync service is running:
-
-```sh
-systemctl --user status claude-sync
-journalctl --user -u claude-sync -f
-```
+`install.sh` calls `scripts/setup-workspace.sh` which installs system packages, chezmoi, and applies the dotfiles.
 
 ---
 
@@ -137,7 +100,7 @@ git commit -m "nvim: description of changes"
 git push
 ```
 
-The sync daemon on other machines will pick it up within 60 seconds.
+Other machines pick it up with `chezmoi update`.
 
 > **Templated files** (`.tmpl` suffix in the repo — `dot_gitconfig.tmpl`, `dot_tmux.conf.tmpl`, etc.)
 > cannot use `chezmoi re-add`. Instead run `chezmoi diff ~/.gitconfig` to see what changed, then
@@ -182,8 +145,6 @@ git add -A && git commit -m "sync: add <project> memory"
 git push
 ```
 
-Also add the new paths to the `MANAGED_DIRS` array in `dot_local/bin/executable_claude-sync.tmpl` so the daemon watches it going forward.
-
 ---
 
 ## Repo structure
@@ -192,7 +153,8 @@ Also add the new paths to the `MANAGED_DIRS` array in `dot_local/bin/executable_
 ~/dotfiles/
 ├── .chezmoi.toml.tmpl          # chezmoi config template (auto-detects machine type)
 ├── .chezmoiignore              # excludes ephemeral files and platform-specific paths
-├── .chezmoiscripts/            # run_onchange scripts (reload daemon on config change)
+├── .chezmoiremove              # paths chezmoi deletes from machines on apply
+├── .chezmoiscripts/            # one-time cleanup scripts
 ├── scripts/
 │   └── setup-workspace.sh      # Linux workspace bootstrap script
 ├── install.sh                  # entry point (calls setup-workspace.sh)
@@ -205,10 +167,6 @@ Also add the new paths to the `MANAGED_DIRS` array in `dot_local/bin/executable_
 │   └── projects/*/memory/
 ├── dot_config/
 │   ├── nvim/                   # neovim config
-│   ├── btop/
-│   └── systemd/user/           # Linux systemd service (workspaces only)
-├── dot_local/bin/
-│   └── executable_claude-sync.tmpl   # sync daemon script
-├── private_Library/LaunchAgents/     # macOS launchd agent (macOS only)
+│   └── herdr-app/              # Herdr config (macOS only)
 └── dot_zshrc, dot_gitconfig.tmpl, etc.
 ```

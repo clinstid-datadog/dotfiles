@@ -66,9 +66,6 @@ if ! command -v chezmoi &>/dev/null; then
     go install github.com/twpayne/chezmoi@latest
 fi
 
-# Install inotifywait for file watching
-sudo apt-get -y install inotify-tools
-
 # Init chezmoi from existing local repo; is_workspace auto-detected from hostname (workspace-*)
 DOTFILES_DIR="$HOME/dotfiles"
 if [ -d "$DOTFILES_DIR/.git" ]; then
@@ -76,11 +73,6 @@ if [ -d "$DOTFILES_DIR/.git" ]; then
 else
     chezmoi init git@github.com:clinstid-datadog/dotfiles.git --apply
 fi
-
-# Enable the claude-sync systemd user service (also done by run_onchange script, belt+suspenders)
-systemctl --user daemon-reload
-systemctl --user enable claude-sync.service
-systemctl --user start claude-sync.service || true
 
 if [ ! -x ~/bin/kubectx ] || [ ! -x ~/bin/kubens ]; then
     rm -rf /tmp/kubectx

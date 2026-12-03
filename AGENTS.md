@@ -74,7 +74,6 @@ Currently templated files in this repo:
 - `dot_gitconfig.tmpl` — uses `{{ if .is_workspace }}` to set different git config per machine type
 - `dot_tmux.conf.tmpl` — uses `{{ if .is_workspace }}` for workspace-specific settings
 - `dot_claude/settings.local.json.tmpl` — per-machine Claude Code settings
-- `dot_local/bin/executable_claude-sync.tmpl` — the claude-sync daemon script
 
 ## Workflow: committing and pushing
 
@@ -87,8 +86,6 @@ git commit -m "Description of changes"
 git push
 ```
 
-Note: the `claude-sync` daemon automatically commits and pushes changes to managed `~/.claude/`
-files. For all other dotfiles, commit manually after running `chezmoi re-add`.
 
 ## Key file mapping
 

@@ -1,0 +1,4 @@
+# Retired claude-sync daemon — deleted from machines on next apply
+.local/bin/claude-sync
+.config/systemd/user/claude-sync.service
+Library/LaunchAgents/com.chris.claude-sync.plist
